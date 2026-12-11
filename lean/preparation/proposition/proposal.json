@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $\\mathrm{Cl}_{0,5}$ ($V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$), take $B_i=e_0e_i$ for $1\\le i\\le4$ (pairwise anticommuting bivectors with $B_i^2=-1$), $c_i=s_i=1/\\sqrt2$ and identity return order, so $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Then $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$, where $T_2(x)=2x^2-1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Scalar part t(x) = <x>_0 (note.tex §1): grade-0 component under the canonical\n-- (Chevalley) linear isomorphism Cl(V,q) ≃ ⋀V.\nnoncomputable def scal {V : Type} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)\n    (x : CliffordAlgebra Q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (@CliffordAlgebra.equivExterior ℝ _ V _ _ Q\n    (invertibleOfNonzero two_ne_zero) x)\n\n-- \"bivector\": an element of grade 2.\ndef IsBivector {V : Type} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)\n    (x : CliffordAlgebra Q) : Prop :=\n  @CliffordAlgebra.equivExterior ℝ _ V _ _ Q (invertibleOfNonzero two_ne_zero) x ∈ ⋀[ℝ]^2 V\n\n-- Θ_k(τ) = (U_1 ⋯ U_k)(Ũ_{τ(1)} ⋯ Ũ_{τ(k)}), with ~ the Clifford reversion (note.tex §1).\nnoncomputable def loop {V : Type} [AddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}\n    {k : ℕ} (U : Fin k → CliffordAlgebra Q) (τ : Equiv.Perm (Fin k)) : CliffordAlgebra Q :=\n  (List.ofFn U).prod * (List.ofFn (fun j => CliffordAlgebra.reverse (U (τ j)))).prod\n\n-- Cl_{0,5}: V = ℝ^5 with q(v) = -Σ v_i^2, basis e_0,…,e_4 with e_i^2 = -1.\nnoncomputable def Q05 : QuadraticForm ℝ (Fin 5 → ℝ) :=\n  QuadraticMap.weightedSumSquares ℝ (fun _ : Fin 5 => (-1 : ℝ))\n\nnoncomputable def e05 (i : Fin 5) : CliffordAlgebra Q05 :=\n  CliffordAlgebra.ι Q05 (Pi.single i 1)\n\n-- B_i = e_0 e_i, 1 ≤ i ≤ 4 (indexed here by i : Fin 4 ↦ e_0 e_{i+1}).\nnoncomputable def B4 (i : Fin 4) : CliffordAlgebra Q05 := e05 0 * e05 i.succ\n\n-- Four-factor obstruction: the family satisfies all hypotheses of Corollary (powers) except\n-- k ≤ 3, yet with c_i = s_i = 1/√2 and identity return order, R = Θ_4(id) has\n-- t(R) = -1/4 and t(R^2) = -1/4 ≠ T_2(-1/4) = -7/8.\ndef wishpool_target_prop : Prop :=\n  (QuadraticMap.associated Q05).Nondegenerate ∧\n  (∀ i, IsBivector Q05 (B4 i)) ∧ (∀ i, B4 i * B4 i = -1) ∧\n  (∀ i j, i ≠ j → B4 i * B4 j = -(B4 j * B4 i)) ∧\n  (let c : ℝ := 1 / Real.sqrt 2\n   let s : ℝ := 1 / Real.sqrt 2\n   let R := loop (fun i => algebraMap ℝ _ c + s • B4 i) (Equiv.refl (Fin 4))\n   c ^ 2 + s ^ 2 = 1 ∧ scal Q05 R = -1 / 4 ∧ scal Q05 (R ^ 2) = -1 / 4 ∧\n   scal Q05 (R ^ 2) ≠ 2 * (scal Q05 R) ^ 2 - 1)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
+  "reading": {
+    "en": {
+      "contribution": "Direct expansion gives the scalar part of the loop as minus one quarter and a nonzero grade-four part of the loop. For even elements of the Clifford algebra of the negative definite five-dimensional real quadratic space, the scalar part of the product of an element with its reversion is a sum of squared blade coefficients, so the scalar part of the square of the loop equals twice the square of its scalar part, minus one, plus twice the squared norm of its grade-four part, which is minus one quarter; this differs from minus seven eighths, the value at minus one quarter of the Chebyshev polynomial of degree two.",
+      "credit": "Shown by Haobo Ma and Wenlin Zhang in this note; it bears on Jenzer's observation OF 3 beyond three factors.",
+      "motivation": "It shows the three-factor restriction in the Chebyshev power law (c7) cannot be dropped.",
+      "statement": "In $\\mathrm{Cl}_{0,5}$ ($V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$), take $B_i=e_0e_i$ for $1\\le i\\le4$ (pairwise anticommuting bivectors with $B_i^2=-1$), $c_i=s_i=1/\\sqrt2$ and identity return order, so $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Then $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$, where $T_2(x)=2x^2-1$.",
+      "title": "Four-factor counterexample to the Chebyshev power law"
+    },
+    "zh": {
+      "contribution": "直接展开得环的标量部分为负四分之一,且环有非零的四次部分。对负定五维实二次空间的 Clifford 代数中的偶元素,元素与其反转之积的标量部分是各基刀片系数平方之和,故环的平方的标量部分等于其标量部分平方的二倍减一,再加其四次部分范数平方的二倍,即负四分之一,与次数为二的 Chebyshev 多项式在负四分之一处的值负八分之七不同。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 在本文中给出;涉及 Jenzer 观察 OF 3 在三因子之外的情形。",
+      "motivation": "它说明 Chebyshev 幂律(c7)中的三因子限制不能去掉。",
+      "statement": "在 $\\mathrm{Cl}_{0,5}$ 中($V=\\mathbb R^5$,$q(v)=-\\sum v_i^2$,标准正交基 $e_0,\\dots,e_4$,$e_i^2=-1$),取 $B_i=e_0e_i$($1\\le i\\le4$,两两反交换且 $B_i^2=-1$ 的二重向量),$c_i=s_i=1/\\sqrt2$,返回顺序为恒等,故 $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$。则 $t(R)=-1/4$,且 $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$,其中 $T_2(x)=2x^2-1$。",
+      "title": "四因子对 Chebyshev 幂律的反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-035606-DF3A-FourFactorCounterexampleToTheChebyshevPowerLaw",
+  "review_scope": {
+    "boundary_cases": "Shows that the restriction $k\\le3$ in Corollary powers (c7) is necessary.",
+    "correspondence": {
+      "conclusion": "$q$ is nondegenerate; the $B_i$ are pairwise anticommuting bivectors with $B_i^2=-1$; $c^2+s^2=1$; $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$.",
+      "correspondence": "Q05 = weightedSumSquares with weights −1 gives Cl_{0,5}, and B4 i = e_0 e_{i+1} are the source's B_i = e_0 e_i for 1≤i≤4. I checked that these anticommute, square to −1 and are bivectors, and the statement asserts all of this together with nondegeneracy. With c = s = 1/√2 and the identity return order, R is 2^{-4}∏(1+B_i)∏(1−B_i). The statement asserts t(R) = −1/4, t(R²) = −1/4 and t(R²) ≠ 2t(R)²−1. I recomputed t(R) from (mixedformula): (1+4−6−4+1)/16 = −1/4. t(R²) = 2/16 − 1 + 10/16 = −1/4 also matches. This is a faithful closed encoding of the source's four-factor obstruction, which shows that k ≤ 3 is needed in Corollary powers; `other_result` is an acceptable role.",
+      "definitions": "$\\mathrm{Cl}_{0,5}$: $V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$. $B_i=e_0e_i$ ($1\\le i\\le4$), $c_i=s_i=1/\\sqrt2$, $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Scalar part as in c1.",
+      "hypotheses": "None; the hypotheses of Corollary powers other than $k\\le3$ are asserted as conjuncts.",
+      "reviewer": "site-review-NvlPC6PZBMTg8TmQJbMVYC2yM1hrrZls9_FGYm5oVnw",
+      "scope": "Original curated target direct-fd12329cd7c21d70ee3d979e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "In $\\mathrm{Cl}_{0,5}$ ($V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$), take $B_i=e_0e_i$ for $1\\le i\\le4$ (pairwise anticommuting bivectors with $B_i^2=-1$), $c_i=s_i=1/\\sqrt2$ and identity return order, so $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Then $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$, where $T_2(x)=2x^2-1$."
+    },
+    "dependencies": "Direct expansion; for even elements of $\\mathrm{Cl}_{0,5}$ the scalar of $R\\widetilde R$ is the sum of squared blade coefficients.",
+    "domains": "A single concrete instance.",
+    "nonvacuity": "Concrete explicit instance from note §3.",
+    "preparer": "site-publication-d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
+    "reviewer": "site-review-NvlPC6PZBMTg8TmQJbMVYC2yM1hrrZls9_FGYm5oVnw",
+    "source_sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d",
+    "target_digest": "993c3d03983a8ca5e0d0bbfd011d5e9f3f0bcbe1c0b9b5b705269a27f5c202d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 327–331, 339–340",
+    "path": "README.md",
+    "prior_credit": "Shown by Haobo Ma and Wenlin Zhang in this note; it bears on Jenzer's observation OF 3 beyond three factors.",
+    "revision": "d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
+    "sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d"
+  },
+  "source_digest": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d",
+  "sources": {
+    "README.md": {
+      "sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Scalar part t(x) = <x>_0 (note.tex §1): grade-0 component under the canonical\n-- (Chevalley) linear isomorphism Cl(V,q) ≃ ⋀V.\nnoncomputable def scal {V : Type} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)\n    (x : CliffordAlgebra Q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (@CliffordAlgebra.equivExterior ℝ _ V _ _ Q\n    (invertibleOfNonzero two_ne_zero) x)\n\n-- \"bivector\": an element of grade 2.\ndef IsBivector {V : Type} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)\n    (x : CliffordAlgebra Q) : Prop :=\n  @CliffordAlgebra.equivExterior ℝ _ V _ _ Q (invertibleOfNonzero two_ne_zero) x ∈ ⋀[ℝ]^2 V\n\n-- Θ_k(τ) = (U_1 ⋯ U_k)(Ũ_{τ(1)} ⋯ Ũ_{τ(k)}), with ~ the Clifford reversion (note.tex §1).\nnoncomputable def loop {V : Type} [AddCommGroup V] [Module ℝ V] {Q : QuadraticForm ℝ V}\n    {k : ℕ} (U : Fin k → CliffordAlgebra Q) (τ : Equiv.Perm (Fin k)) : CliffordAlgebra Q :=\n  (List.ofFn U).prod * (List.ofFn (fun j => CliffordAlgebra.reverse (U (τ j)))).prod\n\n-- Cl_{0,5}: V = ℝ^5 with q(v) = -Σ v_i^2, basis e_0,…,e_4 with e_i^2 = -1.\nnoncomputable def Q05 : QuadraticForm ℝ (Fin 5 → ℝ) :=\n  QuadraticMap.weightedSumSquares ℝ (fun _ : Fin 5 => (-1 : ℝ))\n\nnoncomputable def e05 (i : Fin 5) : CliffordAlgebra Q05 :=\n  CliffordAlgebra.ι Q05 (Pi.single i 1)\n\n-- B_i = e_0 e_i, 1 ≤ i ≤ 4 (indexed here by i : Fin 4 ↦ e_0 e_{i+1}).\nnoncomputable def B4 (i : Fin 4) : CliffordAlgebra Q05 := e05 0 * e05 i.succ\n\n-- Four-factor obstruction: the family satisfies all hypotheses of Corollary (powers) except\n-- k ≤ 3, yet with c_i = s_i = 1/√2 and identity return order, R = Θ_4(id) has\n-- t(R) = -1/4 and t(R^2) = -1/4 ≠ T_2(-1/4) = -7/8.\ndef wishpool_target_prop : Prop :=\n  (QuadraticMap.associated Q05).Nondegenerate ∧\n  (∀ i, IsBivector Q05 (B4 i)) ∧ (∀ i, B4 i * B4 i = -1) ∧\n  (∀ i j, i ≠ j → B4 i * B4 j = -(B4 j * B4 i)) ∧\n  (let c : ℝ := 1 / Real.sqrt 2\n   let s : ℝ := 1 / Real.sqrt 2\n   let R := loop (fun i => algebraMap ℝ _ c + s • B4 i) (Equiv.refl (Fin 4))\n   c ^ 2 + s ^ 2 = 1 ∧ scal Q05 R = -1 / 4 ∧ scal Q05 (R ^ 2) = -1 / 4 ∧\n   scal Q05 (R ^ 2) ≠ 2 * (scal Q05 R) ^ 2 - 1)\n",
+    "state": "preparing",
+    "target_digest": "993c3d03983a8ca5e0d0bbfd011d5e9f3f0bcbe1c0b9b5b705269a27f5c202d7"
+  },
+  "target_id": "proposition"
+}

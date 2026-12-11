@@ -24,6 +24,30 @@
           "value": "它说明 Chebyshev 幂律(c7)中的三因子限制不能去掉。\n\n直接展开得环的标量部分为负四分之一,且环有非零的四次部分。对负定五维实二次空间的 Clifford 代数中的偶元素,元素与其反转之积的标量部分是各基刀片系数平方之和,故环的平方的标量部分等于其标量部分平方的二倍减一,再加其四次部分范数平方的二倍,即负四分之一,与次数为二的 Chebyshev 多项式在负四分之一处的值负八分之七不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Shows that the restriction $k\\le3$ in Corollary powers (c7) is necessary.",
+        "correspondence": {
+          "conclusion": "$q$ is nondegenerate; the $B_i$ are pairwise anticommuting bivectors with $B_i^2=-1$; $c^2+s^2=1$; $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$.",
+          "correspondence": "Q05 = weightedSumSquares with weights −1 gives Cl_{0,5}, and B4 i = e_0 e_{i+1} are the source's B_i = e_0 e_i for 1≤i≤4. I checked that these anticommute, square to −1 and are bivectors, and the statement asserts all of this together with nondegeneracy. With c = s = 1/√2 and the identity return order, R is 2^{-4}∏(1+B_i)∏(1−B_i). The statement asserts t(R) = −1/4, t(R²) = −1/4 and t(R²) ≠ 2t(R)²−1. I recomputed t(R) from (mixedformula): (1+4−6−4+1)/16 = −1/4. t(R²) = 2/16 − 1 + 10/16 = −1/4 also matches. This is a faithful closed encoding of the source's four-factor obstruction, which shows that k ≤ 3 is needed in Corollary powers; `other_result` is an acceptable role.",
+          "definitions": "$\\mathrm{Cl}_{0,5}$: $V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$. $B_i=e_0e_i$ ($1\\le i\\le4$), $c_i=s_i=1/\\sqrt2$, $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Scalar part as in c1.",
+          "hypotheses": "None; the hypotheses of Corollary powers other than $k\\le3$ are asserted as conjuncts.",
+          "reviewer": "site-review-NvlPC6PZBMTg8TmQJbMVYC2yM1hrrZls9_FGYm5oVnw",
+          "scope": "Original curated target direct-fd12329cd7c21d70ee3d979e / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "In $\\mathrm{Cl}_{0,5}$ ($V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$), take $B_i=e_0e_i$ for $1\\le i\\le4$ (pairwise anticommuting bivectors with $B_i^2=-1$), $c_i=s_i=1/\\sqrt2$ and identity return order, so $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Then $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$, where $T_2(x)=2x^2-1$."
+        },
+        "dependencies": "Direct expansion; for even elements of $\\mathrm{Cl}_{0,5}$ the scalar of $R\\widetilde R$ is the sum of squared blade coefficients.",
+        "domains": "A single concrete instance.",
+        "evidence": {
+          "audit_sha256": "92d06394922e31dc1ee9d0e84ef30189f7b86bf377761bfd7d4b479c3c96398f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95a1f19e9b5d530e1e76ec21bfe433e7815879d3959fb8d204b7922665e684d6"
+        },
+        "nonvacuity": "Concrete explicit instance from note §3.",
+        "preparer": "site-publication-d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
+        "reviewer": "site-review-NvlPC6PZBMTg8TmQJbMVYC2yM1hrrZls9_FGYm5oVnw",
+        "source_sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d",
+        "target_digest": "993c3d03983a8ca5e0d0bbfd011d5e9f3f0bcbe1c0b9b5b705269a27f5c202d7"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
         "sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "993c3d03983a8ca5e0d0bbfd011d5e9f3f0bcbe1c0b9b5b705269a27f5c202d7"
     }
   }
