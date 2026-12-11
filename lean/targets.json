@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035606-DF3A-FourFactorCounterexampleToTheChebyshevPowerLaw",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "In $\\mathrm{Cl}_{0,5}$ ($V=\\mathbb R^5$, $q(v)=-\\sum v_i^2$, orthonormal basis $e_0,\\dots,e_4$ with $e_i^2=-1$), take $B_i=e_0e_i$ for $1\\le i\\le4$ (pairwise anticommuting bivectors with $B_i^2=-1$), $c_i=s_i=1/\\sqrt2$ and identity return order, so $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$. Then $t(R)=-1/4$ and $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$, where $T_2(x)=2x^2-1$.",
+          "title": "Four-factor counterexample to the Chebyshev power law",
+          "value": "It shows the three-factor restriction in the Chebyshev power law (c7) cannot be dropped.\n\nDirect expansion gives the scalar part of the loop as minus one quarter and a nonzero grade-four part of the loop. For even elements of the Clifford algebra of the negative definite five-dimensional real quadratic space, the scalar part of the product of an element with its reversion is a sum of squared blade coefficients, so the scalar part of the square of the loop equals twice the square of its scalar part, minus one, plus twice the squared norm of its grade-four part, which is minus one quarter; this differs from minus seven eighths, the value at minus one quarter of the Chebyshev polynomial of degree two."
+        },
+        "zh": {
+          "statement": "在 $\\mathrm{Cl}_{0,5}$ 中($V=\\mathbb R^5$,$q(v)=-\\sum v_i^2$,标准正交基 $e_0,\\dots,e_4$,$e_i^2=-1$),取 $B_i=e_0e_i$($1\\le i\\le4$,两两反交换且 $B_i^2=-1$ 的二重向量),$c_i=s_i=1/\\sqrt2$,返回顺序为恒等,故 $R=\\Theta_4(\\mathrm{id})=2^{-4}\\prod_{i=1}^4(1+B_i)\\prod_{i=1}^4(1-B_i)$。则 $t(R)=-1/4$,且 $t(R^2)=-1/4\\ne T_2(t(R))=-7/8$,其中 $T_2(x)=2x^2-1$。",
+          "title": "四因子对 Chebyshev 幂律的反例",
+          "value": "它说明 Chebyshev 幂律(c7)中的三因子限制不能去掉。\n\n直接展开得环的标量部分为负四分之一,且环有非零的四次部分。对负定五维实二次空间的 Clifford 代数中的偶元素,元素与其反转之积的标量部分是各基刀片系数平方之和,故环的平方的标量部分等于其标量部分平方的二倍减一,再加其四次部分范数平方的二倍,即负四分之一,与次数为二的 Chebyshev 多项式在负四分之一处的值负八分之七不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 327–331, 339–340",
+        "path": "README.md",
+        "prior_credit": "Shown by Haobo Ma and Wenlin Zhang in this note; it bears on Jenzer's observation OF 3 beyond three factors.",
+        "revision": "d371df3b62a13bc8b3cc5b0510c71fa6d35ef5b0",
+        "sha256": "33743c0e0c8fbdb32f5a1a506f15109f7dfc35b30c846254067d8e26c6e1392d"
+      },
+      "state": "preparing",
+      "target_digest": "993c3d03983a8ca5e0d0bbfd011d5e9f3f0bcbe1c0b9b5b705269a27f5c202d7"
+    }
+  }
 }
